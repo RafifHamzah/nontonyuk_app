@@ -27,9 +27,7 @@ class ErrorHandler {
       DioExceptionType.badResponse => _fromStatusCode(
         exception.response?.statusCode,
       ),
-      DioExceptionType.cancel => const NetworkFailure(
-        'Permintaan dibatalkan.',
-      ),
+      DioExceptionType.cancel => const NetworkFailure('Permintaan dibatalkan.'),
       _ => const NetworkFailure(
         'Tidak dapat terhubung ke server. Coba lagi nanti.',
       ),
