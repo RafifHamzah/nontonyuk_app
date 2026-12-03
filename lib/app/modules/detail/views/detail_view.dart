@@ -37,12 +37,18 @@ class DetailView extends GetView<DetailController> {
             pinned: true,
             stretch: true,
             backgroundColor: theme.scaffoldBackgroundColor,
+            leading: _CircleIconButton(
+              tooltip: 'Kembali',
+              icon: Icons.arrow_back_rounded,
+              onPressed: Get.back,
+            ),
             actions: [
-              IconButton(
+              _CircleIconButton(
                 tooltip: 'Watchlist Saya',
+                icon: Icons.video_library_outlined,
                 onPressed: controller.openWatchlist,
-                icon: const Icon(Icons.video_library_outlined),
               ),
+              const SizedBox(width: 8),
             ],
             flexibleSpace: FlexibleSpaceBar(
               background: Stack(
@@ -316,5 +322,34 @@ class _EpisodeSection extends StatelessWidget {
         ],
       );
     });
+  }
+}
+
+/// Tombol ikon berlatar gelap transparan agar tetap terbaca di atas poster.
+class _CircleIconButton extends StatelessWidget {
+  const _CircleIconButton({
+    required this.tooltip,
+    required this.icon,
+    required this.onPressed,
+  });
+
+  final String tooltip;
+  final IconData icon;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(6),
+      child: IconButton(
+        tooltip: tooltip,
+        onPressed: onPressed,
+        style: IconButton.styleFrom(
+          backgroundColor: Colors.black.withValues(alpha: 0.45),
+          foregroundColor: Colors.white,
+        ),
+        icon: Icon(icon),
+      ),
+    );
   }
 }
