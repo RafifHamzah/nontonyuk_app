@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../core/network/dio_client.dart';
+import '../local/show_local_datasource.dart';
 import '../remote/show_remote_datasource.dart';
 import '../repository/show_repository.dart';
 
@@ -20,7 +21,12 @@ class ShowRepositoryBinding {
     }
     if (!Get.isRegistered<ShowRepository>()) {
       Get.put<ShowRepository>(
-        ShowRepositoryImpl(Get.find<ShowRemoteDataSource>()),
+        ShowRepositoryImpl(
+          Get.find<ShowRemoteDataSource>(),
+          Get.isRegistered<ShowLocalDataSource>()
+              ? Get.find<ShowLocalDataSource>()
+              : null,
+        ),
         permanent: true,
       );
     }

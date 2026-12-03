@@ -12,19 +12,37 @@ enum HomeStatus { loading, success, empty, error }
 class HomeController extends GetxController {
   HomeController(this._repository);
 
+  static const allGenres = 'Semua';
+
   final ShowRepository _repository;
 
   final searchController = TextEditingController();
 
   final status = HomeStatus.loading.obs;
-  final shows = <ShowModel>[].obs;
   final errorMessage = ''.obs;
   final searchQuery = ''.obs;
+
+  /// Data mentah dari repository (API atau cache offline).
+  final _shows = <ShowModel>[].obs;
+
+  /// Bonus A: genre yang dipilih & daftar genre yang tersedia di data saat ini.
+  final selectedGenre = allGenres.obs;
+  final genres = <String>[allGenres].obs;
+
+  /// Bonus B: true jika data berasal dari cache Hive (offline).
+  final isOffline = false.obs;
 
   Worker? _searchWorker;
   int _requestId = 0;
 
   bool get isSearching => searchQuery.value.trim().isNotEmpty;
+
+  /// Daftar yang ditampilkan = hasil API/pencarian ∩ filter genre.
+  List<ShowModel> get visibleShows {
+    final genre = selectedGenre.value;
+    if (genre == allGenres) return _shows;
+    return _shows.where((show) => show.genres.contains(genre)).toList();
+  }
 
   @override
   void onInit() {
@@ -51,6 +69,11 @@ class HomeController extends GetxController {
     loadShows();
   }
 
+  void selectGenre(String genre) {
+    selectedGenre.value = genre;
+    _updateStatus();
+  }
+
   Future<void> loadShows() async {
     final requestId = ++_requestId;
     final query = searchQuery.value.trim();
@@ -65,12 +88,34 @@ class HomeController extends GetxController {
 
     switch (result) {
       case Success(:final data):
-        shows.assignAll(data);
-        status.value = data.isEmpty ? HomeStatus.empty : HomeStatus.success;
+        _shows.assignAll(data.shows);
+        isOffline.value = data.fromCache;
+        _rebuildGenres();
+        _updateStatus();
       case Failure(:final message):
         errorMessage.value = message;
         status.value = HomeStatus.error;
     }
+  }
+
+  /// Genre disusun dinamis dari data API, diurutkan dari yang terbanyak.
+  void _rebuildGenres() {
+    final counts = <String, int>{};
+    for (final show in _shows) {
+      for (final genre in show.genres) {
+        counts[genre] = (counts[genre] ?? 0) + 1;
+      }
+    }
+    final sorted = counts.keys.toList()
+      ..sort((a, b) => counts[b]!.compareTo(counts[a]!));
+    genres.assignAll([allGenres, ...sorted]);
+    if (!genres.contains(selectedGenre.value)) {
+      selectedGenre.value = allGenres;
+    }
+  }
+
+  void _updateStatus() {
+    status.value = visibleShows.isEmpty ? HomeStatus.empty : HomeStatus.success;
   }
 
   /// Kirim objek serial ke halaman Detail lewat arguments GetX.

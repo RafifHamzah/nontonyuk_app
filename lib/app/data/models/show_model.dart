@@ -1,25 +1,49 @@
+import 'package:hive_ce/hive.dart';
+
 import '../../core/utils/text_utils.dart';
+
+part 'show_model.g.dart';
 
 /// Model serial TV dari TVMaze (`/shows`, `/search/shows`, `/shows/{id}`).
 ///
 /// Semua field opsional dari API ditangani null-safe dengan fallback,
 /// karena tidak semua serial punya gambar, rating, network, atau sinopsis.
+///
+/// Bonus B: dianotasi `@HiveType` agar daftar Home bisa di-cache offline
+/// memakai Hive CE (TypeAdapter dibuat oleh build_runner → `show_model.g.dart`).
+@HiveType(typeId: 0)
 class ShowModel {
+  @HiveField(0)
   final int id;
+  @HiveField(1)
   final String name;
+  @HiveField(2)
   final List<String> genres;
+  @HiveField(3)
   final String status;
+  @HiveField(4)
   final String language;
+  @HiveField(5)
   final String premiered;
+  @HiveField(6)
   final double? rating;
+  @HiveField(7)
   final int? runtime;
+  @HiveField(8)
   final String imageMedium;
+  @HiveField(9)
   final String imageOriginal;
+  @HiveField(10)
   final String summary;
+  @HiveField(11)
   final String network;
+  @HiveField(12)
   final String scheduleTime;
+  @HiveField(13)
   final List<String> scheduleDays;
+  @HiveField(14)
   final String officialSite;
+  @HiveField(15)
   final int weight;
 
   const ShowModel({
