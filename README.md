@@ -1,17 +1,11 @@
-# nontonyuk_app
+# NontonYuk 📺
 
-A new Flutter project.
+Aplikasi watchlist serial TV: jelajahi serial populer, cari judul, baca sinopsis & jadwal tayang, lalu simpan ke watchlist pribadi di Cloud Firestore.
 
-## Getting Started
+> Proyek Akhir Mandiri Bootcamp Flutter — tema **Opsi 2 (Hiburan TV)** memakai [TVMaze Public API](https://www.tvmaze.com/api).
 
-This project is a starting point for a Flutter application.
+## Wireframe
 
-A few resources to get you started if this is your first Flutter project:
+Lihat [docs/wireframe](docs/wireframe/README.md).
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+_(README lengkap menyusul di branch `chore/release-apk`.)_
