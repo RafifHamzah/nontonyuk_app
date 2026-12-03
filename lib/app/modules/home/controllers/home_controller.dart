@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/network/result.dart';
+import '../../../core/services/auth_service.dart';
 import '../../../data/models/show_model.dart';
 import '../../../data/repository/show_repository.dart';
+import '../../../routes/app_pages.dart';
 
 enum HomeStatus { loading, success, empty, error }
 
@@ -71,8 +73,19 @@ class HomeController extends GetxController {
     }
   }
 
-  void openDetail(ShowModel show) {
-    // Navigasi ke Detail ditambahkan di branch feat/detail-firestore.
+  /// Kirim objek serial ke halaman Detail lewat arguments GetX.
+  void openDetail(ShowModel show) =>
+      Get.toNamed(Routes.DETAIL, arguments: show);
+
+  /// Dijaga AuthMiddleware: belum login → diarahkan ke /login dulu.
+  void openWatchlist() => Get.toNamed(Routes.SAVED);
+
+  void openLogin() {
+    AuthService.to.pendingRedirect = AuthService.redirectBack;
+    Get.toNamed(
+      Routes.LOGIN,
+      arguments: {'redirect': AuthService.redirectBack},
+    );
   }
 
   @override

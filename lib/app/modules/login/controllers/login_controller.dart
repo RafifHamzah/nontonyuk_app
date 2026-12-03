@@ -73,6 +73,8 @@ class LoginController extends GetxController {
 
   @override
   void onClose() {
+    // Halaman ditutup tanpa login (mis. tombol back) → buang redirect lama.
+    if (!_auth.isLoggedIn) _auth.pendingRedirect = null;
     emailController.dispose();
     passwordController.dispose();
     super.onClose();

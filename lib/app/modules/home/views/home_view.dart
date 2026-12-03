@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/services/auth_service.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/state_view.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/show_card.dart';
@@ -17,10 +18,41 @@ class HomeView extends GetView<HomeController> {
         title: const Text('NontonYuk'),
         actions: [
           IconButton(
-            tooltip: 'Logout',
-            onPressed: AuthService.to.logout,
-            icon: const Icon(Icons.logout_rounded),
+            tooltip: 'Watchlist Saya',
+            onPressed: controller.openWatchlist,
+            icon: const Icon(Icons.video_library_outlined),
           ),
+          Obx(() {
+            final auth = AuthService.to;
+            if (!auth.isLoggedIn) {
+              return IconButton(
+                tooltip: 'Masuk',
+                onPressed: controller.openLogin,
+                icon: const Icon(Icons.login_rounded),
+              );
+            }
+            final name = auth.displayName.isNotEmpty
+                ? auth.displayName
+                : auth.email;
+            return Padding(
+              padding: const EdgeInsets.only(right: 12, left: 4),
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: controller.openWatchlist,
+                child: CircleAvatar(
+                  radius: 16,
+                  backgroundColor: AppColors.primary,
+                  child: Text(
+                    name.isEmpty ? '?' : name.characters.first.toUpperCase(),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }),
         ],
       ),
       body: Column(
