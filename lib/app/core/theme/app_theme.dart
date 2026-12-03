@@ -52,8 +52,10 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: textTheme.titleLarge?.copyWith(
+        titleTextStyle: GoogleFonts.poppins(
+          fontSize: 20,
           fontWeight: FontWeight.w700,
+          color: textPrimary,
         ),
       ),
       cardTheme: CardThemeData(
