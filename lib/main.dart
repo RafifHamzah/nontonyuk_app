@@ -1,4 +1,7 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -10,6 +13,7 @@ import 'firebase_options.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await _connectFirebaseEmulatorIfRequested();
 
   final authService = Get.put(AuthService().init(), permanent: true);
 
@@ -24,4 +28,15 @@ Future<void> main() async {
       getPages: AppPages.routes,
     ),
   );
+}
+
+/// Khusus pengujian lokal (mode debug):
+/// `flutter run --dart-define=USE_FIREBASE_EMULATOR=true`
+/// menghubungkan Auth & Firestore ke Firebase Emulator Suite di komputer.
+Future<void> _connectFirebaseEmulatorIfRequested() async {
+  const useEmulator = bool.fromEnvironment('USE_FIREBASE_EMULATOR');
+  if (!kDebugMode || !useEmulator) return;
+  const host = '10.0.2.2'; // alamat localhost komputer dari Android Emulator
+  await FirebaseAuth.instance.useAuthEmulator(host, 9099);
+  FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);
 }

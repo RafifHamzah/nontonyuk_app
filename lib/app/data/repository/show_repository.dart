@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 
 import '../../core/network/dio_exception.dart';
 import '../../core/network/result.dart';
+import '../models/episode_model.dart';
 import '../models/show_model.dart';
 import '../remote/show_remote_datasource.dart';
 
@@ -9,6 +10,7 @@ import '../remote/show_remote_datasource.dart';
 abstract interface class ShowRepository {
   Future<Result<List<ShowModel>>> getPopularShows();
   Future<Result<List<ShowModel>>> searchShows(String query);
+  Future<Result<List<EpisodeModel>>> getEpisodes(int showId);
 }
 
 class ShowRepositoryImpl implements ShowRepository {
@@ -29,6 +31,11 @@ class ShowRepositoryImpl implements ShowRepository {
   @override
   Future<Result<List<ShowModel>>> searchShows(String query) {
     return _guard(() => _remote.searchShows(query));
+  }
+
+  @override
+  Future<Result<List<EpisodeModel>>> getEpisodes(int showId) {
+    return _guard(() => _remote.fetchEpisodes(showId));
   }
 
   Future<Result<T>> _guard<T>(Future<T> Function() call) async {
