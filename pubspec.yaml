@@ -1,5 +1,5 @@
 name: nontonyuk_app
-description: "A new Flutter project."
+description: "NontonYuk - aplikasi watchlist serial TV (TVMaze API + Firebase)."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -58,6 +58,17 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   build_runner: ^2.15.1
   hive_ce_generator: ^1.11.2
+  flutter_launcher_icons: ^0.14.4
+
+# Konfigurasi ikon launcher Android & iOS (flutter_launcher_icons)
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/icons/app_icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#5B21B6"
+  adaptive_icon_foreground: "assets/icons/app_icon_foreground.png"
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
